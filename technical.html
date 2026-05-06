@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Resume Builder — ResumeForge</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="technical.css" />
+</head>
+
+<body>
+
+
+        <div class="orb-container">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+            <div class="orb orb-5"></div>
+        </div>
+
+        <div class="stars-container">
+            <div class="meteor meteor-1"></div>
+            <div class="meteor meteor-2"></div>
+            <div class="meteor meteor-3"></div>
+            <div class="meteor meteor-4"></div>
+            <div class="meteor meteor-5"></div>
+        </div>
+
+        <div class="aurora-container">
+            <div class="aurora aurora-1"></div>
+            <div class="aurora aurora-2"></div>
+        </div>
+
+        <canvas id="particleCanvas"></canvas>
+
+        <nav class="navbar anim-fadeInDown">
+            <a href="dashboard.html" class="nav-logo">
+                <div class="nav-logo-icon">📄</div>
+                <span>Resume<em>Forge</em></span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-toggle-icon sun">☀️</span>
+                    <span class="theme-toggle-icon moon">🌙</span>
+                </button>
+                <a href="dashboard.html" class="btn-secondary" style="padding:10px 22px;font-size:0.9rem;">← Back</a>
+                <button onclick="logout()" class="btn-secondary" style="padding:10px 22px;font-size:0.9rem;color:#ef4444;border-color:#ef4444;">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <div class="builder-page-wrapper">
+
+            <!-- PAGE HEADER -->
+            <div class="builder-page-header anim-fadeInUp delay-1">
+                <div class="builder-page-icon">💻</div>
+                <div>
+                    <h1>Technical Resume Builder</h1>
+                    <p>For developers, engineers &amp; tech professionals</p>
+                </div>
+                <span class="badge badge-accent">Most Popular</span>
+            </div>
+
+            <!-- TABS -->
+            <div class="builder-tabs anim-fadeInUp delay-2">
+                <button class="btab active" onclick="switchTab(this,'basics')">📋 Basics</button>
+                <button class="btab" onclick="switchTab(this,'experience')">💼 Experience</button>
+                <button class="btab" onclick="switchTab(this,'skills')">⚡ Skills</button>
+                <button class="btab" onclick="switchTab(this,'projects')">🚀 Projects</button>
+                <button class="btab" onclick="switchTab(this,'education')">🎓 Education</button>
+            </div>
+
+            <!-- TAB CONTENTS -->
+            <div class="builder-body">
+
+                <!-- BASICS TAB -->
+                <div class="tab-content active-tab" id="tab-basics">
+                    <div class="section-card glass-card">
+                        <h3 class="section-label">Personal Information</h3>
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" placeholder="Rahul Sharma" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Job Title</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">💼</span>
+                                    <input type="text" placeholder="Software Engineer" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Email</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">✉️</span>
+                                    <input type="email" placeholder="rahul@example.com" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">📞</span>
+                                    <input type="tel" placeholder="+91 98765 43210" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>LinkedIn</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🔗</span>
+                                    <input type="url" placeholder="linkedin.com/in/rahulsharma" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>GitHub</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">💻</span>
+                                    <input type="url" placeholder="github.com/rahulsharma" />
+                                </div>
+                            </div>
+                            <div class="input-group" style="grid-column:1/-1;">
+                                <label>Portfolio / Website</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🌐</span>
+                                    <input type="url" placeholder="https://rahulsharma.dev" />
+                                </div>
+                            </div>
+                            <div class="input-group" style="grid-column:1/-1;">
+                                <label>Professional Summary</label>
+                                <textarea
+                                    placeholder="Passionate software engineer with 3+ years building scalable web applications..."
+                                    rows="4"></textarea>
+                            </div>
+                        </div>
+                        <button class="btn-primary next-btn" onclick="switchTabByName('experience')">Next: Experience
+                            →</button>
+                    </div>
+                </div>
+
+                <!-- EXPERIENCE TAB -->
+                <div class="tab-content" id="tab-experience">
+                    <div class="section-card glass-card">
+                        <h3 class="section-label">Work Experience</h3>
+                        <div class="exp-entries" id="expEntries">
+                            <div class="exp-entry">
+                                <div class="form-grid-2">
+                                    <div class="input-group">
+                                        <label>Company Name</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">🏢</span>
+                                            <input type="text" placeholder="Google" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Job Title</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">💼</span>
+                                            <input type="text" placeholder="Software Engineer II" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Start Date</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">📅</span>
+                                            <input type="month" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>End Date</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">📅</span>
+                                            <input type="month" placeholder="Present" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group" style="grid-column:1/-1;">
+                                        <label>Key Achievements</label>
+                                        <textarea
+                                            placeholder="• Reduced API response time by 40% using caching strategies&#10;• Led team of 5 engineers to ship feature 2 weeks ahead of schedule"
+                                            rows="4"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-secondary add-more-btn" onclick="addEntry('expEntries', 'exp-entry')">+ Add
+                            Experience</button>
+                        <button class="btn-primary next-btn" onclick="switchTabByName('skills')">Next: Skills →</button>
+                    </div>
+                </div>
+
+                <!-- SKILLS TAB -->
+                <div class="tab-content" id="tab-skills">
+                    <div class="section-card glass-card">
+                        <h3 class="section-label">Skills &amp; Tools</h3>
+                        <div class="form-grid-2">
+                            <div class="input-group" style="grid-column:1/-1;">
+                                <label>Technical Skills <span class="label-hint">(comma separated)</span></label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">⚡</span>
+                                    <input type="text" placeholder="JavaScript, React, Node.js, Python, AWS, Docker" />
+                                </div>
+                            </div>
+                            <div class="input-group" style="grid-column:1/-1;">
+                                <label>Tools &amp; Platforms</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🔧</span>
+                                    <input type="text" placeholder="VS Code, Git, Jira, Figma, Postman, Linux" />
+                                </div>
+                            </div>
+                            <div class="input-group" style="grid-column:1/-1;">
+                                <label>Soft Skills</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🤝</span>
+                                    <input type="text" placeholder="Problem Solving, Team Leadership, Communication" />
+                                </div>
+                            </div>
+                            <div class="input-group" style="grid-column:1/-1;">
+                                <label>Certifications</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🏅</span>
+                                    <input type="text"
+                                        placeholder="AWS Solutions Architect, Google Cloud Professional" />
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary next-btn" onclick="switchTabByName('projects')">Next: Projects
+                            →</button>
+                    </div>
+                </div>
+
+                <!-- PROJECTS TAB -->
+                <div class="tab-content" id="tab-projects">
+                    <div class="section-card glass-card">
+                        <h3 class="section-label">Projects</h3>
+                        <div class="exp-entries" id="projectEntries">
+                            <div class="exp-entry">
+                                <div class="form-grid-2">
+                                    <div class="input-group">
+                                        <label>Project Name</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">🚀</span>
+                                            <input type="text" placeholder="E-Commerce Platform" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Tech Stack Used</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">⚡</span>
+                                            <input type="text" placeholder="React, Node.js, MongoDB" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>GitHub Link</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">💻</span>
+                                            <input type="url" placeholder="github.com/user/project" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Live Demo</label>
+                                        <div class="input-wrapper">
+                                            <span class="input-icon">🌐</span>
+                                            <input type="url" placeholder="https://myproject.vercel.app" />
+                                        </div>
+                                    </div>
+                                    <div class="input-group" style="grid-column:1/-1;">
+                                        <label>Description</label>
+                                        <textarea
+                                            placeholder="• Built a full-stack e-commerce app with 10K+ users&#10;• Implemented JWT auth, payment gateway, and real-time notifications"
+                                            rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-secondary add-more-btn" onclick="addEntry('projectEntries', 'exp-entry')">+
+                            Add Project</button>
+                        <button class="btn-primary next-btn" onclick="switchTabByName('education')">Next: Education
+                            →</button>
+                    </div>
+                </div>
+
+                <!-- EDUCATION TAB -->
+                <div class="tab-content" id="tab-education">
+                    <div class="section-card glass-card">
+                        <h3 class="section-label">Education</h3>
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label>Degree</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🎓</span>
+                                    <input type="text" placeholder="B.Tech Computer Science" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>University / College</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🏫</span>
+                                    <input type="text" placeholder="IIT Delhi" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Graduation Year</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">📅</span>
+                                    <input type="number" placeholder="2023" min="1990" max="2030" />
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>CGPA / Percentage</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">📊</span>
+                                    <input type="text" placeholder="8.5 / 10" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GENERATE CTA -->
+                        <div class="generate-cta glass-card">
+                            <span>🎉</span>
+                            <p>All done! Your technical resume is ready to generate.</p>
+                        </div>
+                        <button class="btn-primary next-btn" onclick="generateResume()">✨ Generate My Resume</button>
+                    </div>
+                </div>
+
+            </div><!-- end builder-body -->
+        </div><!-- end page-wrapper -->
+
+        <script src="theme.js"></script>
+        <script>
+            function switchTab(btn, name) {
+                document.querySelectorAll('.btab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + name).classList.add('active-tab');
+            }
+
+            function switchTabByName(name) {
+                const btn = document.querySelector(`.btab[onclick*="${name}"]`);
+                if (btn) switchTab(btn, name);
+            }
+
+            function addEntry(containerId, className) {
+                const container = document.getElementById(containerId);
+                const original = container.querySelector('.' + className);
+                const clone = original.cloneNode(true);
+                clone.querySelectorAll('input, textarea').forEach(i => i.value = '');
+                container.appendChild(clone);
+            }
+
+            function generateResume() {
+                const btn = event.target;
+                btn.innerHTML = '<span style="display:inline-block;animation:spin 0.8s linear infinite;border:3px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;width:18px;height:18px;"></span> Generating...';
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.innerHTML = '✅ Resume Generated!';
+                    btn.style.background = 'var(--accent-grad-2)';
+                    btn.disabled = false;
+                }, 2000);
+            }
+            function logout() {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        </script>
+<script src="theme.js"></script>
+    </body>
+
+</html>

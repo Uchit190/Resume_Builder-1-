@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Non-Technical Resume Builder — ResumeForge</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="non-technical.css" />
+</head>
+
+<body>
+
+
+    <div class="orb-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+
+    <div class="stars-container">
+        <div class="meteor meteor-1"></div>
+        <div class="meteor meteor-2"></div>
+        <div class="meteor meteor-3"></div>
+        <div class="meteor meteor-4"></div>
+        <div class="meteor meteor-5"></div>
+    </div>
+
+    <div class="aurora-container">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="navbar anim-fadeInDown">
+        <a href="dashboard.html" class="nav-logo">
+            <div class="nav-logo-icon">📄</div>
+            <span>Resume<em>Forge</em></span>
+        </a>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-toggle-icon sun">☀️</span>
+                <span class="theme-toggle-icon moon">🌙</span>
+            </button>
+            <a href="dashboard.html" class="btn-secondary" style="padding:10px 22px;font-size:0.9rem;">← Back</a>
+            <button onclick="logout()" class="btn-secondary"
+                style="padding:10px 22px;font-size:0.9rem;color:#ef4444;border-color:#ef4444;">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <div class="builder-page-wrapper">
+
+        <!-- PAGE HEADER -->
+        <div class="builder-page-header anim-fadeInUp delay-1">
+            <div class="builder-page-icon nontech">📈</div>
+            <div>
+                <h1>Non-Technical Resume Builder</h1>
+                <p>For business, finance, marketing &amp; HR professionals</p>
+            </div>
+            <span class="badge badge-green">Business &amp; Creative</span>
+        </div>
+
+        <!-- TABS -->
+        <div class="builder-tabs anim-fadeInUp delay-2">
+            <button class="btab active" onclick="switchTab(this,'basics')">📋 Basics</button>
+            <button class="btab" onclick="switchTab(this,'experience')">💼 Experience</button>
+            <button class="btab" onclick="switchTab(this,'skills')">🏆 Skills</button>
+            <button class="btab" onclick="switchTab(this,'achievements')">📊 Achievements</button>
+            <button class="btab" onclick="switchTab(this,'education')">🎓 Education</button>
+        </div>
+
+        <!-- TAB CONTENTS -->
+        <div class="builder-body">
+
+            <!-- BASICS TAB -->
+            <div class="tab-content active-tab" id="tab-basics">
+                <div class="section-card glass-card">
+                    <h3 class="section-label">Personal Information</h3>
+                    <div class="form-grid-2">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" placeholder="Priya Mehta" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Job Title / Designation</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">💼</span>
+                                <input type="text" placeholder="Marketing Manager" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">✉️</span>
+                                <input type="email" placeholder="priya@example.com" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Phone</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📞</span>
+                                <input type="tel" placeholder="+91 98765 43210" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>LinkedIn</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔗</span>
+                                <input type="url" placeholder="linkedin.com/in/priyamehta" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Location</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📍</span>
+                                <input type="text" placeholder="Mumbai, India" />
+                            </div>
+                        </div>
+                        <div class="input-group" style="grid-column:1/-1;">
+                            <label>Executive Summary / Objective</label>
+                            <textarea
+                                placeholder="Results-driven Marketing Manager with 6+ years of experience driving brand growth, managing campaigns worth ₹5Cr+ and leading teams of 10..."
+                                rows="4"></textarea>
+                        </div>
+                    </div>
+                    <button class="btn-primary next-btn nontech-btn" onclick="switchTabByName('experience')">Next:
+                        Experience →</button>
+                </div>
+            </div>
+
+            <!-- EXPERIENCE TAB -->
+            <div class="tab-content" id="tab-experience">
+                <div class="section-card glass-card">
+                    <h3 class="section-label">Work Experience</h3>
+                    <div class="exp-entries" id="expEntries">
+                        <div class="exp-entry">
+                            <div class="form-grid-2">
+                                <div class="input-group">
+                                    <label>Company Name</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">🏢</span>
+                                        <input type="text" placeholder="Infosys BPM" />
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Designation</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">💼</span>
+                                        <input type="text" placeholder="Senior Marketing Manager" />
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Start Date</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">📅</span>
+                                        <input type="month" />
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>End Date</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">📅</span>
+                                        <input type="month" />
+                                    </div>
+                                </div>
+                                <div class="input-group" style="grid-column:1/-1;">
+                                    <label>Responsibilities &amp; KPIs</label>
+                                    <textarea
+                                        placeholder="• Grew revenue by 35% YoY by launching 3 new product lines&#10;• Managed ₹2Cr digital marketing budget across 5 channels&#10;• Led cross-functional team of 12 to deliver campaigns on time"
+                                        rows="4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-secondary add-more-btn" onclick="addEntry('expEntries','exp-entry')">+ Add
+                        Experience</button>
+                    <button class="btn-primary next-btn nontech-btn" onclick="switchTabByName('skills')">Next:
+                        Skills
+                        →</button>
+                </div>
+            </div>
+
+            <!-- SKILLS TAB -->
+            <div class="tab-content" id="tab-skills">
+                <div class="section-card glass-card">
+                    <h3 class="section-label">Skills &amp; Competencies</h3>
+                    <div class="form-grid-2">
+                        <div class="input-group" style="grid-column:1/-1;">
+                            <label>Core Skills <span class="label-hint">(comma separated)</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏆</span>
+                                <input type="text"
+                                    placeholder="Brand Management, Digital Marketing, CRM, P&L Management" />
+                            </div>
+                        </div>
+                        <div class="input-group" style="grid-column:1/-1;">
+                            <label>Tools &amp; Software</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔧</span>
+                                <input type="text" placeholder="Salesforce, HubSpot, Google Analytics, Tableau, SAP" />
+                            </div>
+                        </div>
+                        <div class="input-group" style="grid-column:1/-1;">
+                            <label>Leadership &amp; Soft Skills</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👥</span>
+                                <input type="text"
+                                    placeholder="Strategic Planning, Stakeholder Management, Negotiation" />
+                            </div>
+                        </div>
+                        <div class="input-group" style="grid-column:1/-1;">
+                            <label>Languages</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🌐</span>
+                                <input type="text" placeholder="English (Fluent), Hindi (Native), French (Basic)" />
+                            </div>
+                        </div>
+                        <div class="input-group" style="grid-column:1/-1;">
+                            <label>Certifications</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏅</span>
+                                <input type="text"
+                                    placeholder="Google Analytics Certified, PMP, Six Sigma Green Belt" />
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary next-btn nontech-btn" onclick="switchTabByName('achievements')">Next:
+                        Achievements →</button>
+                </div>
+            </div>
+
+            <!-- ACHIEVEMENTS TAB -->
+            <div class="tab-content" id="tab-achievements">
+                <div class="section-card glass-card">
+                    <h3 class="section-label">Key Achievements &amp; Awards</h3>
+                    <div class="exp-entries" id="achieveEntries">
+                        <div class="exp-entry">
+                            <div class="form-grid-2">
+                                <div class="input-group">
+                                    <label>Achievement Title</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">🏆</span>
+                                        <input type="text" placeholder="Employee of the Year 2023" />
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Organization / Context</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">🏢</span>
+                                        <input type="text" placeholder="Infosys BPM, 5000+ employees" />
+                                    </div>
+                                </div>
+                                <div class="input-group" style="grid-column:1/-1;">
+                                    <label>Impact / Description</label>
+                                    <textarea
+                                        placeholder="Awarded for driving 40% revenue growth and building a high-performing team of 15 members that surpassed quarterly targets by 28%"
+                                        rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-secondary add-more-btn" onclick="addEntry('achieveEntries','exp-entry')">+
+                        Add
+                        Achievement</button>
+                    <button class="btn-primary next-btn nontech-btn" onclick="switchTabByName('education')">Next:
+                        Education →</button>
+                </div>
+            </div>
+
+            <!-- EDUCATION TAB -->
+            <div class="tab-content" id="tab-education">
+                <div class="section-card glass-card">
+                    <h3 class="section-label">Education</h3>
+                    <div class="form-grid-2">
+                        <div class="input-group">
+                            <label>Degree / Qualification</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🎓</span>
+                                <input type="text" placeholder="MBA Marketing" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>University / Institute</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏫</span>
+                                <input type="text" placeholder="IIM Ahmedabad" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Graduation Year</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📅</span>
+                                <input type="number" placeholder="2019" min="1990" max="2030" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Grade / Percentage</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📊</span>
+                                <input type="text" placeholder="Distinction / 78%" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generate-cta glass-card">
+                        <span>🎉</span>
+                        <p>All done! Your business resume is ready to generate.</p>
+                    </div>
+                    <button class="btn-primary next-btn nontech-btn" onclick="generateResume()">✨ Generate My
+                        Resume</button>
+                </div>
+            </div>
+
+        </div><!-- end builder-body -->
+    </div><!-- end page-wrapper -->
+
+    <script src="theme.js"></script>
+    <script>
+        function switchTab(btn, name) {
+            document.querySelectorAll('.btab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + name).classList.add('active-tab');
+        }
+
+        function switchTabByName(name) {
+            const btn = document.querySelector(`.btab[onclick*="${name}"]`);
+            if (btn) switchTab(btn, name);
+        }
+
+        function addEntry(containerId, className) {
+            const container = document.getElementById(containerId);
+            const original = container.querySelector('.' + className);
+            const clone = original.cloneNode(true);
+            clone.querySelectorAll('input, textarea').forEach(i => i.value = '');
+            container.appendChild(clone);
+        }
+
+        function generateResume() {
+            const btn = event.target;
+            btn.innerHTML = '<span style="display:inline-block;animation:spin 0.8s linear infinite;border:3px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;width:18px;height:18px;"></span> Generating...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = '✅ Resume Generated!';
+                btn.style.background = 'var(--accent-grad-2)';
+                btn.disabled = false;
+            }, 2000);
+        }
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+
+</html>
